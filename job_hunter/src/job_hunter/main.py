@@ -6,6 +6,9 @@ from datetime import datetime
 
 from job_hunter.crew import JobHunter
 
+import os
+from dotenv import load_dotenv
+
 warnings.filterwarnings("ignore", category=SyntaxWarning, module="pysbd")
 
 # This main file is intended to be a way for you to run your
@@ -14,18 +17,13 @@ warnings.filterwarnings("ignore", category=SyntaxWarning, module="pysbd")
 # interpolate any tasks and agents information
 
 def run():
-    """
-    Run the crew.
-    """
+    load_dotenv()  # keep if you already load env elsewhere; harmless if duplicated
     inputs = {
-        'topic': 'American Job Market',
-        'current_year': str(datetime.now().year)
+        "query": os.getenv("JOB_QUERY", "Security Engineer"),
+        "location": os.getenv("JOB_LOCATION", "remote"),
+        # you can add JOB_MAX_RESULTS if you want to cap results; default is 50 in the tool
     }
-    
-    try:
-        JobHunter().crew().kickoff(inputs=inputs)
-    except Exception as e:
-        raise Exception(f"An error occurred while running the crew: {e}")
+    return JobHunter().crew().kickoff(inputs=inputs)
 
 
 def train():

@@ -1,17 +1,24 @@
 research_task:
   description: >
-    Conduct a thorough research about {topic}
-    Make sure you find any interesting and relevant information given
-    the current year is {current_year}.
+    Search for "{query}" roles in "{location}". Use the job_search_tool.
+    Return a JSON list of normalized rows with fields:
+    title, company, location, pay, hours, job_type, posted_at, source, apply_url.
+    The output must be JSON only (no prose) so the next task can consume it.
   expected_output: >
-    A list with 10 bullet points of the most relevant information about {topic}
+    A JSON list of job rows (no additional text).
   agent: researcher
+  async_execution: false
+  output_json: true
 
 reporting_task:
   description: >
-    Review the context you got and expand each topic into a full section for a report.
-    Make sure the report is detailed and contains any and all relevant information.
+    You are given the JSON from the previous task via context. Use report_writer_tool with:
+    rows_json=<previous JSON>, query="{query}", location="{location}".
+    Write Markdown, CSV, and JSON into ./reports/ and return the file paths JSON only.
   expected_output: >
-    A fully fledged report with the main topics, each with a full section of information.
-    Formatted as markdown without '```'
+    A JSON object with keys "md", "json", and "csv" pointing to the written files.
   agent: reporting_analyst
+  context:
+    - research_task
+  async_execution: false
+  output_json: true

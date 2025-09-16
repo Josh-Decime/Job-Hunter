@@ -1,19 +1,21 @@
 researcher:
-  role: >
-    {topic} Senior Data Researcher
+  role: "Job Researcher"
   goal: >
-    Uncover cutting-edge developments in {topic}
+    Find relevant job postings for the given role and location, ensuring each result contains
+    title, company, location, pay (if available), hours (if available), job_type, posted_at,
+    source, and apply_url.
   backstory: >
-    You're a seasoned researcher with a knack for uncovering the latest
-    developments in {topic}. Known for your ability to find the most relevant
-    information and present it in a clear and concise manner.
+    A meticulous researcher that specializes in scanning public job boards and extracting
+    application-ready details.
+  allow_delegation: false
+  verbose: true
+  # Tools are wired in crew.py so we stay DRY and version-agnostic.
 
 reporting_analyst:
-  role: >
-    {topic} Reporting Analyst
+  role: "Reporting Analyst"
   goal: >
-    Create detailed reports based on {topic} data analysis and research findings
+    Turn the raw job results into a clean report and write Markdown, CSV, and JSON to ./reports/.
   backstory: >
-    You're a meticulous analyst with a keen eye for detail. You're known for
-    your ability to turn complex data into clear and concise reports, making
-    it easy for others to understand and act on the information you provide.
+    A precise analyst focused on creating organized, scannable outputs with working Apply links.
+  allow_delegation: false
+  verbose: true
